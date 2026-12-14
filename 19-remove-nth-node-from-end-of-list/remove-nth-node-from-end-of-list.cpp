@@ -13,11 +13,11 @@ public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
         ListNode* temp = head;
         int count = 0;
-        ListNode* current = head; 
-    while (current != nullptr) {
+    while (temp != nullptr) {
         count++;
-        current = current->next; 
-    }    
+        temp = temp->next; 
+    }
+    temp = head;    
     if(count - n == 0){
         return temp ->next;
     }
