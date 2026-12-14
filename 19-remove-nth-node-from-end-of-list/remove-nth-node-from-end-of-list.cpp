@@ -38,6 +38,7 @@ public:
             temp = temp -> next;
             x++;
         }
+        delete temp;
         return head;
     }
 };
