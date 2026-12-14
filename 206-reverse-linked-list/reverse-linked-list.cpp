@@ -11,12 +11,21 @@
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        if (!head || !head->next) {
-            return head;
+        vector<int> arr;
+        ListNode* curr = head;
+        if(!head) return NULL;
+        while(curr){
+            arr.push_back(curr->val);
+            curr = curr->next;
         }
-        ListNode* newHead=reverseList(head->next);
-        head->next->next = head;
-        head->next = nullptr;
-        return newHead;        
+        curr = head;
+        reverse(arr.begin(),arr.end());
+        int i = 0;
+        while(curr){
+            curr->val = arr[i];
+            curr= curr->next;
+            i++;
+        }
+        return head;
     }
 };
